@@ -69,10 +69,6 @@ Because reward is a normalized share, a near-zero multiplier is suppression-rela
 - **Optional upfront bond**: a miner may post a bond to skip the tenure ramp and earn full weight immediately.
 - **No front-door gate now**: at current scale the near-zero absolute reward already deters farming, so bonding is not required to mine. The bond anchors tenure to a durable identity (so identity rotation forfeits accrued standing) and becomes the load-bearing economic gate as reward scales up.
 
-### Reference rate weighting stays off-chain
-
-The USD reference rate that scales with holder count is an off-chain pricing and display value. Weighting its input by attested antiquity, tenure, and bond is an off-chain calculation that reads settled chain state. It never feeds on-chain reward, so there is no node-divergence risk. This defends the only vector live at current scale: inflating holder count to move the reference rate.
-
 ### Determinism requirements
 
 Every input to effective_weight must be a function of settled state at an integer epoch boundary plus code constants. No wall-clock time may enter the weight path. Specifically:
